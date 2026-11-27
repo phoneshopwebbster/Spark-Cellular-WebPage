@@ -1,0 +1,277 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--fx-header-h) + 16px);
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--fx-bg);
+  color: var(--fx-text);
+  font-family: var(--fx-font-body);
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  width: 100%;
+  padding-bottom: 104px; /* Reserves room for floating bottom CTR bar & chat pill */
+}
+
+@media (min-width: 992px) {
+  body {
+    padding-bottom: 0;
+  }
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* Keyboard Accessibility - R-32 Visible Focus */
+:focus-visible {
+  outline: 2.5px solid var(--fx-red);
+  outline-offset: 3px;
+}
+
+/* Container Wrappers */
+.fx-wrap {
+  width: 100%;
+  max-width: var(--fx-wrap);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--fx-gutter);
+  padding-right: var(--fx-gutter);
+}
+
+@media (max-width: 480px) {
+  :root {
+    --fx-gutter: 14px;
+  }
+}
+
+.fx-section {
+  padding-top: 56px;
+  padding-bottom: 56px;
+}
+
+@media (min-width: 768px) {
+  .fx-section {
+    padding-top: 84px;
+    padding-bottom: 84px;
+  }
+}
+
+.fx-section--dark {
+  background-color: var(--fx-dark);
+  color: #FFFFFF;
+}
+
+.fx-section--surface {
+  background-color: var(--fx-surface);
+}
+
+/* Typography Utilities */
+.fx-accent {
+  color: var(--fx-red);
+}
+
+.fx-on-dark-accent {
+  color: var(--fx-on-dark-accent);
+}
+
+.fx-heading {
+  margin-bottom: 32px;
+}
+
+.fx-heading--center {
+  text-align: center;
+}
+
+.fx-heading__eyebrow {
+  display: inline-block;
+  font-family: var(--fx-font-head);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--fx-red);
+  margin-bottom: 10px;
+}
+
+.fx-heading--dark .fx-heading__eyebrow {
+  color: var(--fx-on-dark-accent);
+}
+
+.fx-heading__title {
+  font-family: var(--fx-font-head);
+  font-size: clamp(28px, 4.8vw, 44px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--fx-dark);
+}
+
+.fx-heading--dark .fx-heading__title {
+  color: #FFFFFF;
+}
+
+.fx-heading__text {
+  margin-top: 14px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--fx-muted);
+  max-width: 660px;
+}
+
+.fx-heading--center .fx-heading__text {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.fx-heading--dark .fx-heading__text {
+  color: #C0C3CC;
+}
+
+/* Honeypot Spam Prevention */
+.fx-hp {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+}
+
+/* Common Buttons */
+.fx-btns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.fx-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 24px;
+  border-radius: var(--fx-radius-btn);
+  font-family: var(--fx-font-head);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  transition: transform var(--fx-transition), background-color var(--fx-transition), border-color var(--fx-transition), box-shadow var(--fx-transition);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.fx-btn:hover {
+  transform: translateY(-1px);
+}
+
+.fx-btn:active {
+  transform: translateY(0);
+}
+
+.fx-btn--primary {
+  background-color: var(--fx-red);
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(228, 39, 45, 0.28);
+}
+
+.fx-btn--primary:hover {
+  background-color: var(--fx-red-dark);
+  box-shadow: 0 6px 18px rgba(228, 39, 45, 0.35);
+}
+
+.fx-btn--dark {
+  background-color: var(--fx-dark);
+  color: #FFFFFF;
+}
+
+.fx-btn--dark:hover {
+  background-color: #24262E;
+}
+
+.fx-btn--outline {
+  background-color: transparent;
+  color: var(--fx-dark);
+  border: 1.5px solid var(--fx-border);
+}
+
+.fx-btn--outline:hover {
+  border-color: var(--fx-dark);
+  background-color: rgba(18, 19, 22, 0.04);
+}
+
+.fx-btn--outline-light {
+  background-color: transparent;
+  color: #FFFFFF;
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+}
+
+.fx-btn--outline-light:hover {
+  border-color: #FFFFFF;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.fx-btn--white {
+  background-color: #FFFFFF;
+  color: var(--fx-dark);
+  box-shadow: var(--fx-shadow-sm);
+}
+
+.fx-btn--white:hover {
+  background-color: #F8F8FA;
+  box-shadow: var(--fx-shadow-md);
+}
+
+.fx-btn--lg {
+  min-height: 52px;
+  padding: 14px 28px;
+  font-size: 16px;
+}
+
+.fx-btn--sm {
+  min-height: 40px;
+  padding: 8px 16px;
+  font-size: 14px;
+}
+
+.fx-btn--block {
+  width: 100%;
+}
+
+.fx-btn__icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}

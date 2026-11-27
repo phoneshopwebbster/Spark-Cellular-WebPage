@@ -1,0 +1,196 @@
+/* ==========================================================================
+   Floating CTR Bar: Call, Text Quote & Directions Conversion Bar
+   Optimized for mobile touch targets, zero text collisions & pill aesthetic
+   ========================================================================== */
+
+/* Floating "Chat on WhatsApp" action - Positioned comfortably above floating bar */
+.fx-float-chat {
+  position: fixed;
+  bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+  right: 16px;
+  z-index: 850;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background-color: #FFFFFF;
+  color: var(--fx-text);
+  border: 1px solid var(--fx-border);
+  border-radius: 30px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+  font-family: var(--fx-font-head);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  opacity: 0.85;
+  transition: opacity var(--fx-transition), transform var(--fx-transition), box-shadow var(--fx-transition);
+}
+
+.fx-float-chat:hover,
+.fx-float-chat:focus-visible {
+  opacity: 1;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.fx-float-chat__icon {
+  width: 22px;
+  height: 22px;
+  color: var(--fx-chat-green);
+  flex-shrink: 0;
+}
+
+.fx-float-chat__text {
+  display: inline;
+}
+
+/* In mobile view: display WhatsApp button as a circular button icon floating cleanly above island */
+@media (max-width: 767px) {
+  .fx-float-chat {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    justify-content: center;
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+    right: 14px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  }
+
+  .fx-float-chat__text {
+    display: none;
+  }
+
+  .fx-float-chat__icon {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+@media (min-width: 992px) {
+  .fx-float-chat {
+    right: 28px;
+    bottom: 28px;
+  }
+}
+
+/* Main Bottom Floating Bar - Sleek pill island */
+.fx-float {
+  position: fixed;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  left: 10px;
+  right: 10px;
+  max-width: 440px;
+  margin-left: auto;
+  margin-right: auto;
+  background-color: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  border-radius: 9999px;
+  box-shadow: 0 10px 32px rgba(15, 23, 42, 0.18), 0 2px 8px rgba(0, 0, 0, 0.06);
+  z-index: 900;
+  padding: 6px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* On desktop, hidden as buttons are visible in hero card */
+@media (min-width: 992px) {
+  .fx-float {
+    display: none !important;
+  }
+}
+
+.fx-float__btn {
+  flex: 1;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 46px;
+  padding: 8px 6px;
+  border-radius: 9999px;
+  font-family: var(--fx-font-head);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: all var(--fx-transition);
+}
+
+.fx-float__btn:hover {
+  transform: translateY(-1px);
+}
+
+.fx-float__btn:active {
+  transform: translateY(0);
+}
+
+/* Button 1: Call now (Royal Blue, white text) */
+.fx-float__btn--call {
+  background-color: var(--fx-blue);
+  color: #FFFFFF !important;
+  box-shadow: 0 2px 10px rgba(0, 92, 230, 0.32);
+}
+
+.fx-float__btn--call:hover {
+  background-color: var(--fx-blue-dark);
+}
+
+/* Button 2: Get quote (Dark slate, white text) */
+.fx-float__btn--text {
+  background-color: var(--fx-dark);
+  color: #FFFFFF !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.2);
+}
+
+.fx-float__btn--text:hover {
+  background-color: #1E293B;
+}
+
+/* Button 3: Directions (White background, dark text, clean border) */
+.fx-float__btn--dir {
+  background-color: #FFFFFF;
+  color: var(--fx-dark) !important;
+  border: 1px solid var(--fx-border);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+.fx-float__btn--dir:hover {
+  background-color: #F8FAFC;
+  border-color: #CBD5E1;
+}
+
+.fx-float__icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 375px) {
+  .fx-float {
+    left: 6px;
+    right: 6px;
+    gap: 4px;
+    padding: 5px 6px;
+  }
+
+  .fx-float__btn {
+    font-size: 12.5px;
+    padding: 7px 4px;
+    min-height: 42px;
+    gap: 4px;
+  }
+
+  .fx-float__icon {
+    width: 14px;
+    height: 14px;
+  }
+}

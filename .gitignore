@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Production build output
+dist/
+
+# Diagnostic tools, temp profiles & screenshots
+chrome_temp_profile/
+*.png
+!public/*.png
+!public/*.jpg
+!public/*.svg
+
+# Environment files
+.env
+.env.local
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.log

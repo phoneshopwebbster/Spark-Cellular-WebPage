@@ -1,0 +1,46 @@
+:root {
+  /* Brand Color Palette - Vibrant Royal Blue Theme from Reference */
+  --fx-blue: #005CE6;
+  --fx-blue-dark: #0048B3;
+  --fx-blue-hover: #084ED2;
+  --fx-blue-light: #2575FC;
+  --fx-blue-hero: #0056D6;
+
+  /* Primary Color Mapping */
+  --fx-red: #005CE6;
+  --fx-red-dark: #0048B3;
+  --fx-tint: #EBF3FF;
+  --fx-on-dark-accent: #60A5FA;
+
+  --fx-dark: #0F172A;
+  --fx-text: #1E293B;
+  --fx-muted: #64748B;
+  --fx-bg: #F8FAFC;
+  --fx-surface: #FFFFFF;
+  --fx-border: #E2E8F0;
+  --fx-star: #F59E0B;
+  --fx-chat-green: #25D366;
+  --fx-badge-green: #22C55E;
+
+  /* Typography: Montserrat (Headings) + Open Sans (Body) */
+  --fx-font-head: "Montserrat", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --fx-font-body: "Open Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Spacing & Geometry - Pill buttons & Rounded Cards */
+  --fx-radius: 16px;
+  --fx-radius-card: 20px;
+  --fx-radius-btn: 9999px;
+  --fx-radius-sm: 8px;
+  --fx-wrap: 1180px;
+  --fx-gutter: 20px;
+  --fx-header-h: 72px;
+
+  /* Elevation */
+  --fx-shadow-sm: 0 1px 4px rgba(15, 23, 42, 0.05);
+  --fx-shadow-md: 0 6px 20px rgba(0, 92, 230, 0.08);
+  --fx-shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.10);
+  --fx-shadow-float: 0 -2px 18px rgba(0, 0, 0, 0.10);
+
+  /* Transitions */
+  --fx-transition: 0.18s ease-in-out;
+}
