@@ -28,7 +28,7 @@ export function initTrackingListeners() {
     }
   });
 
-  // Track SMS Clicks
+  // Track SMS / Quote Clicks + fire Google Ads conversion
   document.addEventListener('click', (e) => {
     const link = e.target.closest('a[href^="sms:"]');
     if (link) {
@@ -36,6 +36,33 @@ export function initTrackingListeners() {
         href: link.getAttribute('href'),
         label: link.textContent.trim()
       });
+      // Fire Google Ads "Text Message Quote" conversion
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'conversion', {
+          send_to: 'AW-18338068843/nnhQCJGDrsEdEOvyoqhE',
+          value: 1.0,
+          currency: 'USD'
+        });
+      }
+    }
+  });
+
+  // Track WhatsApp Quote Clicks + fire Google Ads conversion
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href^="https://wa.me/"]');
+    if (link) {
+      trackEvent('whatsapp_click', {
+        href: link.getAttribute('href'),
+        label: link.textContent.trim()
+      });
+      // Fire Google Ads "Text Message Quote" conversion
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'conversion', {
+          send_to: 'AW-18338068843/nnhQCJGDrsEdEOvyoqhE',
+          value: 1.0,
+          currency: 'USD'
+        });
+      }
     }
   });
 
