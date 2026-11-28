@@ -22,6 +22,25 @@
     gtag('config', 'AW-18338068843');
   </script>
 
+
+  <!-- Google Ads: Call Conversion Tracker -->
+  <script>
+  function gtag_report_conversion(url) {
+    var callback = function () {
+      if (typeof(url) != 'undefined') {
+        window.location = url;
+      }
+    };
+    gtag('event', 'conversion', {
+      'send_to': 'AW-18338068843/nnhQCJGDrsEdEOvyoqhE',
+      'value': 1.0,
+      'currency': 'USD',
+      'event_callback': callback
+    });
+    return false;
+  }
+  </script>
+
   <!-- Google Fonts: Montserrat + Open Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -81,7 +100,7 @@
       </nav>
 
       <div class="fx-header-actions">
-        <a href="tel:+13466445044" class="fx-header-call-btn">
+        <a href="tel:+19178104109" onclick="return gtag_report_conversion('tel:+19178104109');" class="fx-header-call-btn">
           <svg class="fx-header-call-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
             stroke-width="2.5">
             <path
@@ -102,7 +121,7 @@
         <a href="/#visit" class="fx-mobile-nav__link">Storefront location &amp; hours</a>
       </nav>
       <div class="fx-mobile-drawer__actions">
-        <a href="tel:+13466445044" class="fx-btn fx-btn--call fx-btn--dark fx-btn--block">
+        <a href="tel:+19178104109" onclick="return gtag_report_conversion('tel:+19178104109');" class="fx-btn fx-btn--call fx-btn--dark fx-btn--block">
           <span>Call (346) 644-5044</span>
         </a>
         <a href="/#contact-message" class="fx-btn fx-btn--primary fx-btn--block">
@@ -144,7 +163,7 @@
         </div>
 
         <div class="fx-btns" style="justify-content: center;">
-          <a href="tel:+13466445044" class="fx-btn fx-btn--primary fx-btn--lg">
+          <a href="tel:+19178104109" onclick="return gtag_report_conversion('tel:+19178104109');" class="fx-btn fx-btn--primary fx-btn--lg">
             <svg class="fx-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
               <path
                 d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />

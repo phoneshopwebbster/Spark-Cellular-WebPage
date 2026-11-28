@@ -28,6 +28,24 @@
     gtag('config', 'AW-18338068843');
   </script>
 
+  <!-- Google Ads: Call Conversion Tracker -->
+  <script>
+  function gtag_report_conversion(url) {
+    var callback = function () {
+      if (typeof(url) != 'undefined') {
+        window.location = url;
+      }
+    };
+    gtag('event', 'conversion', {
+      'send_to': 'AW-18338068843/nnhQCJGDrsEdEOvyoqhE',
+      'value': 1.0,
+      'currency': 'USD',
+      'event_callback': callback
+    });
+    return false;
+  }
+  </script>
+
   <!-- Google Fonts: Montserrat (Headings) + Open Sans (Body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -176,7 +194,7 @@
 
       <!-- Prominent Blue Call Button in Header -->
       <div class="fx-header-actions">
-        <a href="tel:+13466445044" class="fx-header-call-btn">
+        <a href="tel:+19178104109" onclick="return gtag_report_conversion('tel:+19178104109');" class="fx-header-call-btn">
           <svg class="fx-header-call-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
             stroke-width="2.5">
             <path
@@ -197,7 +215,7 @@
         <a href="#visit" class="fx-mobile-nav__link">Storefront location &amp; hours</a>
       </nav>
       <div class="fx-mobile-drawer__actions">
-        <a href="tel:+13466445044" class="fx-btn fx-btn--call fx-btn--dark fx-btn--block">
+        <a href="tel:+19178104109" onclick="return gtag_report_conversion('tel:+19178104109');" class="fx-btn fx-btn--call fx-btn--dark fx-btn--block">
           <svg class="fx-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
             <path
               d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
@@ -239,7 +257,7 @@
               class="fx-btn--white-pill">
               <span>Get a free quote &rarr;</span>
             </a>
-            <a href="tel:+13466445044" class="fx-btn--trans-pill">
+            <a href="tel:+19178104109" onclick="return gtag_report_conversion('tel:+19178104109');" class="fx-btn--trans-pill">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5">
                 <path
                   d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
@@ -467,7 +485,7 @@
             </svg>
             <span>Text for a free quote</span>
           </a>
-          <a href="tel:+13466445044" class="fx-btn fx-btn--outline-light">
+          <a href="tel:+19178104109" onclick="return gtag_report_conversion('tel:+19178104109');" class="fx-btn fx-btn--outline-light">
             <svg class="fx-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
               <path
                 d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
@@ -519,7 +537,7 @@
           </svg>
           <span>Text us for a quote</span>
         </a>
-        <a href="tel:+13466445044" class="fx-btn fx-btn--outline fx-btn--lg">
+        <a href="tel:+19178104109" onclick="return gtag_report_conversion('tel:+19178104109');" class="fx-btn fx-btn--outline fx-btn--lg">
           <svg class="fx-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
             <path
               d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
@@ -611,7 +629,7 @@
             </svg>
             <span>Text for a free quote</span>
           </a>
-          <a href="tel:+13466445044" class="fx-btn fx-btn--white fx-btn--lg">
+          <a href="tel:+19178104109" onclick="return gtag_report_conversion('tel:+19178104109');" class="fx-btn fx-btn--white fx-btn--lg">
             <svg class="fx-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
               <path
                 d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
@@ -731,7 +749,7 @@
               </svg>
               <span>Get directions</span>
             </a>
-            <a href="tel:+13466445044" class="fx-btn fx-btn--outline">
+            <a href="tel:+19178104109" onclick="return gtag_report_conversion('tel:+19178104109');" class="fx-btn fx-btn--outline">
               <svg class="fx-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <path
                   d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
@@ -759,7 +777,7 @@
         <span class="fx-heading__eyebrow">Before you stop by</span>
         <h2 class="fx-heading__title">A little clarity<br>goes a long way.</h2>
         <p class="fx-heading__text">
-          Have another question? Call or text us at <a href="tel:+13466445044"
+          Have another question? Call or text us at <a href="tel:+19178104109" onclick="return gtag_report_conversion('tel:+19178104109');"
             style="color: var(--fx-blue); font-weight: 700;">(346) 644-5044</a>
         </p>
       </div>
@@ -828,7 +846,7 @@
       <span class="fx-heading__eyebrow">Let’s get started</span>
       <h2 class="fx-heading__title">One call or message. A clearer next step.</h2>
       <div class="fx-btns">
-        <a href="tel:+13466445044" class="fx-btn fx-btn--primary fx-btn--lg">
+        <a href="tel:+19178104109" onclick="return gtag_report_conversion('tel:+19178104109');" class="fx-btn fx-btn--primary fx-btn--lg">
           <svg class="fx-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
             <path
               d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
@@ -885,7 +903,7 @@
 
   <!-- 16. Floating Bottom Action Bar for Mobile -->
   <aside class="fx-float" aria-label="Direct contact CTR actions">
-    <a href="tel:+13466445044" class="fx-float__btn fx-float__btn--call">
+    <a href="tel:+19178104109" onclick="return gtag_report_conversion('tel:+19178104109');" class="fx-float__btn fx-float__btn--call">
       <svg class="fx-float__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
         <path
           d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
