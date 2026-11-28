@@ -10,6 +10,9 @@ export function trackEvent(eventName, params = {}) {
     timestamp: new Date().getTime(),
     ...params
   });
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', eventName, params);
+  }
   console.log(`[Tracking] Dispatched event: ${eventName}`, params);
 }
 

@@ -184,6 +184,7 @@ export const siteConfig = {
   ],
   tracking: {
     gtmId: "GTM-MP7PFXMR",
+    googleAdsId: "AW-18338068843",
     leadEndpoint: "/api/lead"
   }
 };
