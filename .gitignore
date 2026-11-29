@@ -6,6 +6,7 @@ dist/
 
 # Diagnostic tools, temp profiles & screenshots
 chrome_temp_profile/
+scripts/
 *.png
 !public/*.png
 !public/*.jpg
