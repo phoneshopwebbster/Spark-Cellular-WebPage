@@ -10,9 +10,11 @@ export function initQuoteForm() {
   const issueSelect = document.getElementById('contact-issue');
   const nameInput = document.getElementById('contact-name');
 
-  // Allow issue cards or quick links with [data-prefill-issue] to scroll & pre-select
+  const contactSection = document.getElementById('contact-message');
+
+  // Smooth scroll to #contact-message on any quote button or issue card click
   document.addEventListener('click', (e) => {
-    const trigger = e.target.closest('[data-prefill-issue]');
+    const trigger = e.target.closest('a[href="#contact-message"], [data-scroll-to="contact-message"], [data-prefill-issue]');
     if (!trigger) return;
 
     const issue = trigger.getAttribute('data-prefill-issue');
@@ -20,13 +22,21 @@ export function initQuoteForm() {
       const match = Array.from(issueSelect.options).find((opt) => opt.value === issue);
       if (match) issueSelect.value = issue;
     }
-  });
 
-  // Focus the name input softly after scrolling to #contact-message
-  document.addEventListener('click', (e) => {
-    const scrollTrigger = e.target.closest('a[href="#contact-message"], a[href="/#contact-message"]');
-    if (scrollTrigger && nameInput) {
-      setTimeout(() => nameInput.focus({ preventScroll: true }), 450);
+    if (contactSection) {
+      e.preventDefault();
+      const header = document.querySelector('.fx-site-header');
+      const offset = (header ? header.offsetHeight : 72) + 16;
+      const targetTop = contactSection.getBoundingClientRect().top + window.scrollY - offset;
+
+      window.scrollTo({
+        top: Math.max(0, targetTop),
+        behavior: 'smooth'
+      });
+
+      if (nameInput) {
+        setTimeout(() => nameInput.focus({ preventScroll: true }), 550);
+      }
     }
   });
 

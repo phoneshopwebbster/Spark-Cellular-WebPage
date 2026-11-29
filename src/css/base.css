@@ -8,8 +8,12 @@ html {
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: calc(var(--fx-header-h) + 16px);
   scroll-behavior: smooth;
-  overflow-x: hidden;
+  overflow-x: clip;
   width: 100%;
+}
+
+section[id] {
+  scroll-margin-top: calc(var(--fx-header-h) + 16px);
 }
 
 body {
@@ -21,7 +25,7 @@ body {
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
   width: 100%;
   padding-bottom: 104px; /* Reserves room for floating bottom CTR bar & chat pill */
 }
