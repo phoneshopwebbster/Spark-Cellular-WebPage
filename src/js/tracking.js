@@ -17,6 +17,17 @@ export function trackEvent(eventName, params = {}) {
 }
 
 export function initTrackingListeners() {
+  // Track "Get a quote" scroll CTAs (#contact-message)
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href="#contact-message"], a[data-scroll-to="contact-message"]');
+    if (link) {
+      trackEvent('quote_cta_click', {
+        label: link.textContent.trim(),
+        location: link.closest('section, header, aside')?.className || 'page'
+      });
+    }
+  });
+
   // Track Click-to-Call
   document.addEventListener('click', (e) => {
     const link = e.target.closest('a[href^="tel:"]');

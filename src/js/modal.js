@@ -91,7 +91,7 @@ export function initQuoteModal() {
   });
 
   // Handle Form Submission (Works for modal form and on-page form)
-  async function handleFormSubmit(formEl, isModal = false) {
+  function handleFormSubmit(formEl, isModal = false) {
     const formData = new FormData(formEl);
     const name = formData.get('name')?.toString().trim() || 'Valued Customer';
     const phone = formData.get('phone')?.toString().trim() || '';
@@ -123,8 +123,24 @@ export function initQuoteModal() {
     const submitBtn = formEl.querySelector('button[type="submit"]');
     if (submitBtn) {
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Sending message…';
+      submitBtn.textContent = 'Opening messaging app…';
     }
+
+    // Build formatted SMS quote message from form fields
+    const contactValue = phone || email;
+    const messageLines = [
+      'Hi Spark Cellular! I would like to get a free quote:',
+      '',
+      `• Name: ${name}`,
+      `• Contact: ${contactValue}`,
+      `• Device: ${device}`,
+      `• Issue: ${issue}`,
+      notes ? `• Notes: ${notes}` : null
+    ].filter(line => line !== null).join('\n');
+
+    const smsNumber = siteConfig.contact.sms || '+13466445044';
+    const smsUrl = `sms:${smsNumber}?&body=${encodeURIComponent(messageLines)}`;
+    const transactionId = `sq_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
 
     // Collect Attribution Metadata
     const attribution = getAttribution();
@@ -135,25 +151,43 @@ export function initQuoteModal() {
       device,
       issue,
       notes,
+      sms_url: smsUrl,
+      transaction_id: transactionId,
       page_url: window.location.href,
       submitted_at: new Date().toISOString(),
       attribution
     };
 
-    // Track Lead & Conversion Event
+    // Track Lead & Conversion Events synchronously
     trackEvent('generate_lead', {
       form_name: isModal ? 'quote_modal' : 'onpage_contact_form',
       device,
       issue,
-      lead_name: name
+      lead_name: name,
+      transaction_id: transactionId
     });
     trackEvent('send_message', {
       form_name: isModal ? 'quote_modal' : 'onpage_contact_form',
       device,
-      issue
+      issue,
+      transaction_id: transactionId
+    });
+    trackEvent('sms_quote_submit', {
+      device,
+      issue,
+      transaction_id: transactionId
     });
 
-    // Store in sessionStorage for Thank You page personalization
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'conversion', {
+        send_to: 'AW-18338068843/nnhQCJGDrsEdEOvyoqhE',
+        value: 1.0,
+        currency: 'USD',
+        transaction_id: transactionId
+      });
+    }
+
+    // Store in sessionStorage for Thank You page personalization & deduplication
     try {
       window.sessionStorage.setItem('spark_last_lead', JSON.stringify({
         name,
@@ -161,28 +195,42 @@ export function initQuoteModal() {
         email,
         device,
         issue,
+        notes,
+        smsUrl,
+        transactionId,
         timestamp: Date.now()
       }));
     } catch (err) {
       // Storage unavailable
     }
 
-    // Attempt backend lead post if configured
+    // Non-blocking backend lead post if configured
     try {
       const endpoint = siteConfig.tracking.leadEndpoint;
       if (endpoint && endpoint !== '/api/lead') {
-        await fetch(endpoint, {
+        fetch(endpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(leadPayload)
-        });
+          body: JSON.stringify(leadPayload),
+          keepalive: true
+        }).catch(() => {});
       }
     } catch (err) {
       console.log('Lead endpoint logged:', err);
     }
 
-    // Redirect to Thank You page
-    window.location.href = './thank-you.html';
+    // Open messaging app synchronously within user-gesture context
+    const smsLink = document.createElement('a');
+    smsLink.href = smsUrl;
+    smsLink.style.display = 'none';
+    document.body.appendChild(smsLink);
+    smsLink.click();
+    document.body.removeChild(smsLink);
+
+    // Redirect browser tab to Thank You page after OS handles SMS launch
+    setTimeout(() => {
+      window.location.href = './thank-you.html';
+    }, 600);
   }
 
   if (modalForm) {

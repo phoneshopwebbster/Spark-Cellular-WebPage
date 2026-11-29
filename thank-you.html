@@ -143,11 +143,15 @@
           </svg>
         </div>
 
-        <h1 class="fx-thankyou-title">Thank You! Your Message Has Been Sent.</h1>
+        <h1 class="fx-thankyou-title">Thank You! Your Quote Request Has Been Submitted.</h1>
         <p class="fx-thankyou-lead">
-          We have received your message. One of our local technicians at Spark Cellular will review your device details and
-          get back to you shortly with a clear quote and expected turnaround.
+          Your device details have been prepared for our team. If your messaging app did not open automatically, tap <strong>Open Messaging Chat</strong> below to send your quote directly, or call us anytime.
         </p>
+
+        <div id="quoteSummary" class="fx-thankyou-info" style="display: none; text-align: left; margin-bottom: 20px;">
+          <h4 style="margin-bottom: 8px; color: var(--fx-blue);">Your Quote Summary</h4>
+          <p id="quoteSummaryBody" style="margin: 0; font-size: 15px; line-height: 1.6;"></p>
+        </div>
 
         <div class="fx-thankyou-info">
           <div class="fx-thankyou-info-grid">
@@ -163,6 +167,12 @@
         </div>
 
         <div class="fx-btns" style="justify-content: center;">
+          <a id="resendSmsBtn" href="sms:+13466445044" class="fx-btn fx-btn--primary fx-btn--lg" style="display: none;">
+            <svg class="fx-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            </svg>
+            <span>Open Messaging Chat</span>
+          </a>
           <a href="tel:+19178104109" onclick="return gtag_report_conversion('tel:+19178104109');" class="fx-btn fx-btn--primary fx-btn--lg">
             <svg class="fx-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
               <path
@@ -216,15 +226,55 @@
   <!-- Scripts -->
   <script type="module" src="/src/js/main.js"></script>
 
-  <!-- Google Ads Conversion: Text Message Quote (fires on form lead submission) -->
+  <!-- Quote Summary Hydrator & Google Ads Conversion (deduplicated via transaction_id) -->
   <script>
-    if (typeof gtag === 'function') {
-      gtag('event', 'conversion', {
-        'send_to': 'AW-18338068843/nnhQCJGDrsEdEOvyoqhE',
-        'value': 1.0,
-        'currency': 'USD'
-      });
-    }
+    (function () {
+      var transactionId = undefined;
+      try {
+        var raw = window.sessionStorage.getItem('spark_last_lead');
+        if (raw) {
+          var lead = JSON.parse(raw);
+          transactionId = lead.transactionId;
+
+          var summaryEl = document.getElementById('quoteSummary');
+          var bodyEl = document.getElementById('quoteSummaryBody');
+          if (summaryEl && bodyEl) {
+            var fields = [
+              ['Name', lead.name || 'Customer'],
+              ['Contact', lead.phone || lead.email || ''],
+              ['Device', lead.device || ''],
+              ['Issue', lead.issue || '']
+            ];
+            if (lead.notes) fields.push(['Notes', lead.notes]);
+            bodyEl.textContent = '';
+            fields.forEach(function (pair, idx) {
+              if (idx > 0) bodyEl.appendChild(document.createElement('br'));
+              var strong = document.createElement('strong');
+              strong.textContent = pair[0] + ': ';
+              bodyEl.appendChild(strong);
+              bodyEl.appendChild(document.createTextNode(pair[1]));
+            });
+            summaryEl.style.display = 'block';
+          }
+
+          var resendBtn = document.getElementById('resendSmsBtn');
+          if (resendBtn && lead.smsUrl) {
+            resendBtn.href = lead.smsUrl;
+            resendBtn.style.display = 'inline-flex';
+          }
+        }
+      } catch (e) {}
+
+      if (typeof gtag === 'function') {
+        var convParams = {
+          'send_to': 'AW-18338068843/nnhQCJGDrsEdEOvyoqhE',
+          'value': 1.0,
+          'currency': 'USD'
+        };
+        if (transactionId) convParams.transaction_id = transactionId;
+        gtag('event', 'conversion', convParams);
+      }
+    })();
   </script>
 </body>
 
