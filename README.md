@@ -1,20 +1,16 @@
-# Spark Cellular Landing Page
+# Local Device Care Landing Page Template
 
-A high-converting, mobile-first marketing landing page for **Spark Cellular** (Webster, TX), featuring a vibrant royal blue design matching modern device service standards, and strictly engineered to comply with Google Ads advertising policies.
+A clean, mobile-first landing page template built with Vite. Zero tracking scripts, zero built-in email/backend servers—quote requests format directly into a pre-filled SMS message to the business phone number and redirect to `thank-you.html`.
 
-## Business Details
-- **Business Name:** Spark Cellular
-- **Address:** 501 El Dorado Blvd #C, Webster, TX 77598
-- **Phone:** (346) 644-5044
-- **Rating:** 4.9★ (700+ local customers)
-- **Hours:** Monday–Saturday: 10:00 am – 8:00 pm · Sunday: 10:00 am – 7:00 pm
-- **Website Info:** Omitted from landing page per client instruction.
+## Quick Reuse for Another Business
 
-## Color Theme
-- Vibrant Royal & Electric Blue palette (`#005CE6`, `#0048B3`, `#EBF3FF`, `#F8FAFC`) with pill buttons and card contours.
+1. Duplicate this folder.
+2. Edit **`site.config.js`** — update `brand`, `theme` colors, `contact` (phone, SMS, WhatsApp, address, Google Maps link), `hours`, and `stats`.
+3. Replace `/public/spark-logo.svg` and `/public/favicon.svg` with the new business logo if needed.
+4. Run `npm install && npm run build`.
 
-## Pages
-- `index.html`: Main landing page with vibrant blue hero, direct Call, SMS, WhatsApp, and on-page/modal "Send a message" lead capture.
-- `thank-you.html`: Post-submission confirmation page showing store address, hours, call and directions buttons.
-- `privacy-policy.html`: Single-paragraph Privacy Policy page with matching header and footer.
-- `terms-conditions.html`: Single-paragraph Terms & Conditions page with matching header and footer.
+## Scripts
+
+- `npm run dev` — Start local development server
+- `npm run build` — Build production bundle into `dist/`
+- `npm test` — Run Google Ads policy compliance audit

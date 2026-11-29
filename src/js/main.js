@@ -1,13 +1,9 @@
 /**
  * Main Application Entry Point
- * Orchestrates navigation, sticky header offset, attribution,
- * message modal, and direct Call & SMS CTR conversion tracking.
  */
-
-import { initAttribution } from './attribution.js';
-import { initTrackingListeners } from './tracking.js';
+import { applyThemeFromConfig, applyBusinessInfoFromConfig } from './template.js';
 import { initFaqAccordion } from './faq.js';
-import { initQuoteModal } from './modal.js';
+import { initQuoteForm } from './quote-form.js';
 
 function setHeaderHeight() {
   const header = document.querySelector('.fx-site-header');
@@ -19,8 +15,12 @@ function setHeaderHeight() {
 function initMobileMenu() {
   const toggle = document.querySelector('.fx-menu-toggle');
   const drawer = document.getElementById('mobileDrawer');
-
   if (!toggle || !drawer) return;
+
+  const closeMenu = () => {
+    toggle.setAttribute('aria-expanded', 'false');
+    drawer.classList.remove('is-open');
+  };
 
   toggle.addEventListener('click', (e) => {
     e.stopPropagation();
@@ -29,32 +29,24 @@ function initMobileMenu() {
     drawer.classList.toggle('is-open', !isExpanded);
   });
 
-  // Close drawer when clicking a navigation link
-  drawer.querySelectorAll('a').forEach(a => {
-    a.addEventListener('click', () => {
-      toggle.setAttribute('aria-expanded', 'false');
-      drawer.classList.remove('is-open');
-    });
+  drawer.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', closeMenu);
   });
 
-  // Close when clicking outside header/drawer
   document.addEventListener('click', (e) => {
     if (!drawer.contains(e.target) && !toggle.contains(e.target)) {
-      toggle.setAttribute('aria-expanded', 'false');
-      drawer.classList.remove('is-open');
+      closeMenu();
     }
   });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  applyThemeFromConfig();
+  applyBusinessInfoFromConfig();
   setHeaderHeight();
   window.addEventListener('resize', setHeaderHeight, { passive: true });
 
-  initAttribution();
-  initTrackingListeners();
   initFaqAccordion();
   initMobileMenu();
-  initQuoteModal();
-
-  console.log('Spark Cellular Device Care Landing Page initialized with direct Call, Message & Text CTR actions.');
+  initQuoteForm();
 });

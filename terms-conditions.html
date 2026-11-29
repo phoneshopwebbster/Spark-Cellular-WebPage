@@ -13,34 +13,6 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/spark-logo.svg">
 
-  <!-- Google Tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtm.js?id=AW-18338068843"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', 'AW-18338068843');
-  </script>
-
-
-  <!-- Google Ads: Call Conversion Tracker -->
-  <script>
-  function gtag_report_conversion(url) {
-    var callback = function () {
-      if (typeof(url) != 'undefined') {
-        window.location = url;
-      }
-    };
-    gtag('event', 'conversion', {
-      'send_to': 'AW-18338068843/nnhQCJGDrsEdEOvyoqhE',
-      'value': 1.0,
-      'currency': 'USD',
-      'event_callback': callback
-    });
-    return false;
-  }
-  </script>
-
   <!-- Google Fonts: Montserrat + Open Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -100,7 +72,7 @@
       </nav>
 
       <div class="fx-header-actions">
-        <a href="tel:+19178104109" onclick="return gtag_report_conversion('tel:+19178104109');" class="fx-header-call-btn">
+        <a href="tel:+13466445044" data-bind-href="tel" class="fx-header-call-btn">
           <svg class="fx-header-call-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
             stroke-width="2.5">
             <path
@@ -121,7 +93,7 @@
         <a href="/#visit" class="fx-mobile-nav__link">Storefront location &amp; hours</a>
       </nav>
       <div class="fx-mobile-drawer__actions">
-        <a href="tel:+19178104109" onclick="return gtag_report_conversion('tel:+19178104109');" class="fx-btn fx-btn--call fx-btn--dark fx-btn--block">
+        <a href="tel:+13466445044" data-bind-href="tel" class="fx-btn fx-btn--call fx-btn--dark fx-btn--block">
           <span>Call (346) 644-5044</span>
         </a>
         <a href="/#contact-message" class="fx-btn fx-btn--primary fx-btn--block">
