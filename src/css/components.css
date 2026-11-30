@@ -1369,6 +1369,18 @@
   box-shadow: var(--fx-shadow-md);
 }
 
+@media (max-width: 599px) {
+  .fx-contact-card {
+    padding: 24px 18px;
+  }
+}
+
+.fx-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
 .fx-form-row {
   display: grid;
   grid-template-columns: 1fr;
@@ -1379,6 +1391,49 @@
   .fx-form-row {
     grid-template-columns: 1fr 1fr;
   }
+}
+
+.fx-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.fx-field__label {
+  font-family: var(--fx-font-head);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--fx-dark);
+}
+
+.fx-input {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1.5px solid var(--fx-border);
+  border-radius: 12px;
+  background-color: #FFFFFF;
+  font-family: var(--fx-font-body);
+  font-size: 15.5px;
+  color: var(--fx-text);
+  transition: border-color var(--fx-transition), box-shadow var(--fx-transition);
+}
+
+.fx-input::placeholder {
+  color: #94A3B8;
+}
+
+.fx-input:focus {
+  outline: none;
+  border-color: var(--fx-blue);
+  box-shadow: 0 0 0 3px rgba(0, 92, 230, 0.14);
+}
+
+.fx-input--area {
+  min-height: 110px;
+  resize: vertical;
 }
 
 /* Blue Hero Container matching Reference Image */
